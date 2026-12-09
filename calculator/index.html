@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Basic metadata supports correct character rendering and responsive sizing. -->
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A keyboard-accessible arithmetic calculator built with vanilla JavaScript.">
+  <title>Calculator | JavaScript Projects</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <a class="back-link" href="../index.html">← Project directory</a>
+    <section class="calculator" aria-label="Calculator">
+      <header class="calculator-header"><div><p class="eyebrow">VANILLA JAVASCRIPT</p><h1>Calculator</h1></div><span class="status-dot" aria-hidden="true"></span></header>
+      <!-- Output is a live region so screen readers can announce updated values. -->
+      <div class="display" aria-live="polite" aria-atomic="true"><p id="expression" class="expression">Ready</p><output id="result" class="result">0</output></div>
+      <!-- data-action attributes let one event listener handle all keypad buttons. -->
+      <div class="keypad" id="keypad">
+        <button class="key utility" data-action="clear" type="button">AC</button><button class="key utility" data-action="delete" type="button" aria-label="Delete last character">⌫</button><button class="key operator" data-operator="/" type="button">÷</button><button class="key operator" data-operator="*" type="button">×</button>
+        <button class="key" data-digit="7" type="button">7</button><button class="key" data-digit="8" type="button">8</button><button class="key" data-digit="9" type="button">9</button><button class="key operator" data-operator="-" type="button">−</button>
+        <button class="key" data-digit="4" type="button">4</button><button class="key" data-digit="5" type="button">5</button><button class="key" data-digit="6" type="button">6</button><button class="key operator" data-operator="+" type="button">+</button>
+        <button class="key" data-digit="1" type="button">1</button><button class="key" data-digit="2" type="button">2</button><button class="key" data-digit="3" type="button">3</button><button class="key equals" data-action="equals" type="button">=</button>
+        <button class="key zero" data-digit="0" type="button">0</button><button class="key" data-action="decimal" type="button">.</button>
+      </div>
+      <p class="hint">Keyboard: numbers, + − × ÷, Enter to calculate, Backspace to delete, Escape to clear.</p>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Metadata provides a responsive viewport and accessible document title. -->
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive Rock Paper Scissors game built with JavaScript.">
+  <title>Rock Paper Scissors | JavaScript Projects</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <a class="back-link" href="../index.html">← Project directory</a>
+    <header><p class="eyebrow">VANILLA JAVASCRIPT</p><h1>Rock Paper Scissors</h1><p class="subtitle">A little strategy, a little randomness.</p></header>
+    <!-- Move buttons are native buttons, so they work with keyboard and assistive tech. -->
+    <section class="game-card" aria-label="Game area">
+      <p class="section-label">CHOOSE YOUR MOVE</p>
+      <div class="moves"><button class="move-button" data-move="rock" type="button"><span aria-hidden="true">✊</span><strong>Rock</strong><small>Press R</small></button><button class="move-button" data-move="paper" type="button"><span aria-hidden="true">✋</span><strong>Paper</strong><small>Press P</small></button><button class="move-button" data-move="scissors" type="button"><span aria-hidden="true">✌️</span><strong>Scissors</strong><small>Press S</small></button></div>
+      <div class="result-box" aria-live="polite" aria-atomic="true"><p id="result-label" class="result-label">READY WHEN YOU ARE</p><h2 id="result">Choose a move to start.</h2><p id="round-summary" class="round-summary">You — Computer</p></div>
+      <div class="scoreboard"><div><span id="wins">0</span><small>Wins</small></div><div><span id="ties">0</span><small>Ties</small></div><div><span id="losses">0</span><small>Losses</small></div></div>
+      <div class="actions"><button id="autoplay" class="secondary-button" type="button">Start autoplay</button><button id="reset" class="text-button" type="button">Reset score</button></div>
+    </section>
+    <p class="hint">Keyboard shortcuts: R = rock · P = paper · S = scissors · A = autoplay · Esc = stop autoplay.</p>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

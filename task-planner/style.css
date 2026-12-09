@@ -1,0 +1,237 @@
+/* Shared colour variables make the task planner's visual system consistent. */
+/* Design tokens: update these variables to change the visual theme consistently. */
+:root {
+  --ink:#202d2a;
+  --muted:#71807b;
+  --bg:#f1f5f2;
+  --card:#fff;
+  --line:#e5ebe7;
+  --accent:#367766;
+  --accent-dark:#285d51;
+  --soft:#eaf3ef;
+  --danger:#b84e4e;
+  --shadow:0 18px 55px rgba(31,62,51,.08)
+}
+/* Global sizing and typography establish a clean, readable baseline. */
+/* Global reset: use border-box sizing to make layout dimensions predictable. */
+* {
+  box-sizing:border-box
+}
+/* Page-level background, typography and layout defaults. */
+body {
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(140deg,#e5efea,var(--bg) 52%);
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+  color:var(--ink);
+  padding:32px 20px
+}
+.app-shell {
+  max-width:760px;
+  margin:auto
+}
+.back-link {
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:700;
+  font-size:.9rem
+}
+.page-heading {
+  padding:44px 0 26px
+}
+.eyebrow {
+  font-size:.7rem;
+  letter-spacing:.16em;
+  font-weight:850;
+  color:var(--accent);
+  margin:0 0 10px
+}
+.page-heading h1 {
+  font-size:clamp(2.4rem,7vw,4rem);
+  letter-spacing:-.06em;
+  line-height:1.02;
+  margin:0 0 14px
+}
+.page-heading>p:last-child,.muted,.privacy-note {
+  color:var(--muted)
+}
+/* The form uses a flexible grid so its controls stack on small screens. */
+/* Task-entry form adapts to narrow viewports. */
+.task-form {
+  display:grid;
+  grid-template-columns:1fr 155px auto;
+  gap:10px;
+  background:var(--card);
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  box-shadow:var(--shadow)
+}
+.task-form input {
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px;
+  font:inherit
+}
+.task-form button {
+  border:0;
+  border-radius:10px;
+  background:var(--accent);
+  color:#fff;
+  padding:0 18px;
+  font:700 .95rem system-ui, sans-serif;
+  cursor:pointer
+}
+.task-form button:hover {
+  background:var(--accent-dark)
+}
+/* The task panel separates the list from the page background. */
+/* Task panel groups filters, list rows and footer actions. */
+.task-panel {
+  margin-top:20px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:var(--shadow)
+}
+.toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px
+}
+.toolbar h2 {
+  font-size:1.25rem;
+  margin:0 0 3px
+}
+.toolbar p {
+  font-size:.85rem;
+  margin:0
+}
+.filters {
+  display:flex;
+  gap:4px;
+  background:#f3f6f4;
+  padding:4px;
+  border-radius:10px
+}
+.filter {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  border-radius:7px;
+  padding:7px 10px;
+  font:650 .8rem system-ui, sans-serif;
+  cursor:pointer
+}
+.filter.active {
+  background:#fff;
+  color:var(--accent);
+  box-shadow:0 1px 4px #183a2b18
+}
+/* List rows keep the checkbox, task text and delete action aligned. */
+/* List rows align completion controls, task text and delete actions. */
+.task-list {
+  list-style:none;
+  padding:0;
+  margin:20px 0 0
+}
+.task-item {
+  display:grid;
+  grid-template-columns:22px 1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:14px 2px;
+  border-top:1px solid var(--line)
+}
+.task-item input {
+  width:18px;
+  height:18px;
+  accent-color:var(--accent)
+}
+.task-title {
+  font-weight:650;
+  overflow-wrap:anywhere
+}
+.task-date {
+  display:block;
+  color:var(--muted);
+  font-size:.76rem;
+  margin-top:3px
+}
+.task-item.completed .task-title {
+  text-decoration:line-through;
+  color:#91a09a
+}
+.delete-button,.text-button {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font:650 .82rem system-ui, sans-serif
+}
+.delete-button:hover,.text-button:hover {
+  color:var(--danger)
+}
+.empty-state {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px
+}
+.panel-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  color:var(--muted);
+  font-size:.82rem
+}
+.privacy-note {
+  font-size:.78rem;
+  text-align:center;
+  margin:16px 0
+}
+.sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0
+}
+button:focus-visible,input:focus-visible {
+  outline:3px solid #e2a43b;
+  outline-offset:3px
+}
+@media(max-width:620px) {
+    /* Task-entry form adapts to narrow viewports. */
+  .task-form {
+    grid-template-columns:1fr 1fr
+  }
+  .task-form input:first-of-type {
+    grid-column:1/-1
+  }
+  .task-form button {
+    min-height:44px
+  }
+  .toolbar {
+    align-items:flex-start;
+    flex-direction:column
+  }
+    /* Task panel groups filters, list rows and footer actions. */
+  .task-panel {
+    padding:17px
+  }
+  .filters {
+    width:100%
+  }
+  .filter {
+    flex:1
+  }
+}

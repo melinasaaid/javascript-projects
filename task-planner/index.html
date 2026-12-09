@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Metadata provides responsive layout and a useful browser tab title. -->
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small task planner with browser-local persistence.">
+  <title>Task Planner | JavaScript Projects</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <a class="back-link" href="../index.html">← Project directory</a>
+    <header class="page-heading"><p class="eyebrow">VANILLA JAVASCRIPT</p><h1>Make room for focus.</h1><p>A lightweight task planner that saves your list in this browser.</p></header>
+    <!-- Form semantics allow tasks to be added with the Enter key. -->
+    <form id="task-form" class="task-form">
+      <label class="sr-only" for="task-name">Task name</label><input id="task-name" name="task" maxlength="100" placeholder="What needs to get done?" required>
+      <label class="sr-only" for="task-date">Due date</label><input id="task-date" name="dueDate" type="date" aria-label="Due date">
+      <button type="submit">Add task</button>
+    </form>
+    <section class="task-panel" aria-label="Task list">
+      <div class="toolbar"><div><h2>Your tasks</h2><p id="task-count" class="muted" aria-live="polite">0 tasks</p></div>
+        <!-- Filter buttons update the visible list without deleting tasks. -->
+        <div class="filters" role="group" aria-label="Filter tasks"><button class="filter active" data-filter="all" type="button" aria-pressed="true">All</button><button class="filter" data-filter="active" type="button" aria-pressed="false">Active</button><button class="filter" data-filter="completed" type="button" aria-pressed="false">Done</button></div>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">No tasks here yet. Add one above to get started.</p>
+      <div class="panel-footer"><span id="remaining-count">0 remaining</span><button id="clear-completed" class="text-button" type="button">Clear completed</button></div>
+    </section>
+    <p class="privacy-note">Your tasks are stored only in this browser using localStorage. Clearing browser data removes them.</p>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
